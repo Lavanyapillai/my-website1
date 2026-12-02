@@ -1,6 +1,7 @@
 // ===== MENU DATA =====
 // Each dish is one object: { name, description, price, image, category }
 // To add a dish: copy one line, paste it, and change the details.
+// Every line ends with a comma, except the last one.
 
 const menuItems = [
     // ----- Food -----
@@ -26,29 +27,3 @@ const menuItems = [
     { name: "Mango Smoothie", description: "Thick and creamy smoothie made with ripe mangoes.", price: 129, image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600", category: "drink" },
     { name: "Peach Iced Tea", description: "Chilled tea with a sweet peach flavour.", price: 109, image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600", category: "drink" }
 ];
-
-
-// ===== BUILD THE MENU CARDS =====
-
-// 1. Find the empty box in index.html where the cards will go
-const menuContainer = document.getElementById("menu-container");
-
-// 2. Make one card's HTML for one dish
-function createCard(item) {
-    return `
-        <div class="food-card">
-            <img src="${item.image}" alt="${item.name}">
-            <h3>${item.name}</h3>
-            <p>${item.description}</p>
-            <h4>₹${item.price}</h4>
-        </div>
-    `;
-}
-
-// 3. Loop through every dish, make its card, and put all cards in the box
-function showMenu(items) {
-    menuContainer.innerHTML = items.map(createCard).join("");
-}
-
-// 4. Run it when the page loads
-showMenu(menuItems);
