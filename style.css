@@ -1,0 +1,434 @@
+/* ===== Colours & fonts (change here, changes everywhere) ===== */
+:root {
+    --primary: #e67e22;
+    --primary-dark: #c45d0b;
+    --dark: #1e1e1e;
+    --light: #fffaf3;
+    --cream: #f5eee5;
+    --text: #333;
+    --muted: #666;
+    --accent: #b3541e;
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'Poppins', sans-serif;
+}
+
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scroll when clicking menu links */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Headings use the fancy font */
+h1, h2, h3, .logo {
+    font-family: var(--heading-font);
+}
+
+/* Images never overflow their box */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Stop the sticky navbar from covering section titles */
+section {
+    scroll-margin-top: 80px;
+}
+
+
+/* ===== Navigation Bar ===== */
+header {
+    background-color: var(--dark);
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #ffb347;
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffb347;
+}
+
+/* Highlights the current page in the navbar */
+.nav-links a.active {
+    color: #ffb347;
+    border-bottom: 2px solid #ffb347;
+    padding-bottom: 3px;
+}
+
+
+/* ===== Moving Offer Banner ===== */
+.offer-banner {
+    background-color: var(--primary);
+    color: white;
+    overflow: hidden;          /* hides text outside the strip */
+    white-space: nowrap;       /* keeps everything on one line */
+    padding: 10px 0;
+}
+
+.offer-track {
+    display: inline-flex;
+    gap: 60px;                 /* space between offers */
+    padding-right: 60px;       /* same as gap, keeps the loop smooth */
+    animation: scroll-left 25s linear infinite;
+}
+
+.offer-track span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.offer-track i {
+    margin-right: 8px;
+}
+
+/* Pause when the mouse is over the banner */
+.offer-banner:hover .offer-track {
+    animation-play-state: paused;
+}
+
+/* The movement: slide left by half (one full set of offers) */
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ===== Home Section ===== */
+.hero {
+    height: 500px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+}
+
+/* Gap between the two hero buttons */
+.hero-content .btn {
+    margin: 5px 8px;
+}
+
+
+/* ===== About Section ===== */
+.about {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.about p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ===== Menu Section ===== */
+.menu {
+    padding: 60px 8%;
+    text-align: center;
+    background-color: var(--cream);
+}
+
+.menu h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--accent);
+}
+
+.menu-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.food-card {
+    background-color: white;
+    width: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px 0;
+    font-size: 22px;
+}
+
+.food-card p {
+    padding: 0 10px;
+    color: var(--muted);
+    min-height: 40px;
+}
+
+.food-card h4 {
+    color: var(--primary);
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+
+/* ===== Contact Section ===== */
+.contact {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 32px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+
+/* ===== Footer ===== */
+footer {
+    background-color: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* ===== Booking Page: Banner ===== */
+.page-banner {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 90px 10%;
+}
+
+.page-banner h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+
+/* ===== Booking Page: Form & Info ===== */
+.booking {
+    padding: 60px 8%;
+    background-color: var(--cream);
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.booking-form,
+.info-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.booking-form h2,
+.info-box h2 {
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.booking-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: var(--body-font);
+    font-size: 15px;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.booking-form .btn {
+    width: 100%;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.info-box h2 {
+    margin-top: 10px;
+}
+
+.info-box p {
+    margin-bottom: 12px;
+}
+
+.info-box i {
+    color: var(--primary);
+    width: 22px;
+}
+
+.small-note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* ===== Tablets (booking page) ===== */
+@media (max-width: 768px) {
+
+    .booking-container,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+}
+
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        padding: 0 15px;
+    }
+
+    .menu-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .offer-track span {
+        font-size: 13px;
+    }
+}

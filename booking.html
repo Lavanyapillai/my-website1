@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Table | Spice Garden</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar (links go back to index.html) -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Spice Garden</h2>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="booking.html" class="active">Book a Table</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Moving Offer Banner -->
+    <div class="offer-banner">
+        <div class="offer-track">
+            <!-- First set of offers -->
+            <span><i class="fa-solid fa-tag"></i> 10% OFF on Pre-Booking a Table</span>
+            <span><i class="fa-solid fa-cake-candles"></i> Free Dessert on Your Birthday</span>
+            <span><i class="fa-solid fa-mug-hot"></i> Happy Hours 4 PM - 7 PM: Buy 1 Get 1 on Drinks</span>
+            <span><i class="fa-solid fa-users"></i> 15% OFF for Groups of 8 or More</span>
+
+            <!-- Same offers again (needed for a smooth, never-ending loop) -->
+            <span><i class="fa-solid fa-tag"></i> 10% OFF on Pre-Booking a Table</span>
+            <span><i class="fa-solid fa-cake-candles"></i> Free Dessert on Your Birthday</span>
+            <span><i class="fa-solid fa-mug-hot"></i> Happy Hours 4 PM - 7 PM: Buy 1 Get 1 on Drinks</span>
+            <span><i class="fa-solid fa-users"></i> 15% OFF for Groups of 8 or More</span>
+        </div>
+    </div>
+
+    <!-- Small banner at the top -->
+    <section class="page-banner">
+        <h1>Book a Table</h1>
+        <p>Reserve your spot and enjoy a great meal with us.</p>
+    </section>
+
+    <!-- Booking area: form on the left, info on the right -->
+    <section class="booking">
+        <div class="booking-container">
+
+            <!-- The form -->
+            <form class="booking-form" action="#">
+
+                <h2>Reservation Details</h2>
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com">
+
+                <div class="form-row">
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div>
+                        <label for="time">Time</label>
+                        <select id="time" required>
+                            <option value="">Select time</option>
+                            <option>12:00 PM</option>
+                            <option>1:00 PM</option>
+                            <option>2:00 PM</option>
+                            <option>7:00 PM</option>
+                            <option>8:00 PM</option>
+                            <option>9:00 PM</option>
+                            <option>10:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label for="guests">Number of Guests</label>
+                <select id="guests" required>
+                    <option value="">Select guests</option>
+                    <option>1 Person</option>
+                    <option>2 People</option>
+                    <option>3 People</option>
+                    <option>4 People</option>
+                    <option>5 People</option>
+                    <option>6+ People</option>
+                </select>
+
+                <label for="note">Special Request (optional)</label>
+                <textarea id="note" rows="4" placeholder="Birthday, window seat, allergies..."></textarea>
+
+                <button type="submit" class="btn">Confirm Booking</button>
+
+            </form>
+
+            <!-- Info box -->
+            <div class="info-box">
+                <h2>Opening Hours</h2>
+                <p><i class="fa-regular fa-clock"></i> Mon - Fri: 12 PM - 11 PM</p>
+                <p><i class="fa-regular fa-clock"></i> Sat - Sun: 11 AM - 11:30 PM</p>
+
+                <h2>Contact</h2>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> info@spicegarden.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Bengaluru, India</p>
+
+                <p class="small-note">For groups of more than 10, please call us directly.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Spice Garden. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>
