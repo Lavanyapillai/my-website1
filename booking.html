@@ -57,54 +57,68 @@
         <div class="booking-container">
 
             <!-- The form -->
-            <form class="booking-form" action="#">
+          
+<form class="booking-form"
+      action="api/save-booking.php"
+      method="POST">
 
-                <h2>Reservation Details</h2>
+    <h2>Reservation Details</h2>
 
-                <label for="name">Full Name</label>
-                <input type="text" id="name" placeholder="Enter your name" required>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="full_name"
+           placeholder="Enter your name" required>
 
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone"
+           placeholder="+91 98765 43210" required>
 
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="you@example.com">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email"
+           placeholder="you@example.com" required>
 
-                <div class="form-row">
-                    <div>
-                        <label for="date">Date</label>
-                        <input type="date" id="date" required>
-                    </div>
-                    <div>
-                        <label for="time">Time</label>
-                        <select id="time" required>
-                            <option value="">Select time</option>
-                            <option>12:00 PM</option>
-                            <option>1:00 PM</option>
-                            <option>2:00 PM</option>
-                            <option>7:00 PM</option>
-                            <option>8:00 PM</option>
-                            <option>9:00 PM</option>
-                            <option>10:00 PM</option>
-                        </select>
-                    </div>
-                </div>
+    <div class="form-row">
+        <div>
+            <label for="date">Date</label>
+            <input type="date" id="date"
+                   name="booking_date" required>
+        </div>
 
-                <label for="guests">Number of Guests</label>
-                <select id="guests" required>
-                    <option value="">Select guests</option>
-                    <option>1 Person</option>
-                    <option>2 People</option>
-                    <option>3 People</option>
-                    <option>4 People</option>
-                    <option>5 People</option>
-                    <option>6+ People</option>
-                </select>
+        <div>
+            <label for="time">Time</label>
+            <select id="time" name="booking_time" required>
+                <option value="">Select time</option>
+                <option value="12:00:00">12:00 PM</option>
+                <option value="13:00:00">1:00 PM</option>
+                <option value="14:00:00">2:00 PM</option>
+                <option value="19:00:00">7:00 PM</option>
+                <option value="20:00:00">8:00 PM</option>
+                <option value="21:00:00">9:00 PM</option>
+                <option value="22:00:00">10:00 PM</option>
+            </select>
+        </div>
+    </div>
 
-                <label for="note">Special Request (optional)</label>
-                <textarea id="note" rows="4" placeholder="Birthday, window seat, allergies..."></textarea>
+    <label for="guests">Number of Guests</label>
+    <select id="guests" name="guests" required>
+        <option value="">Select guests</option>
+        <option value="1">1 Person</option>
+        <option value="2">2 People</option>
+        <option value="3">3 People</option>
+        <option value="4">4 People</option>
+        <option value="5">5 People</option>
+        <option value="6">6+ People</option>
+    </select>
 
-                <button type="submit" class="btn">Confirm Booking</button>
+    <label for="note">Special Request (optional)</label>
+    <textarea id="note" name="special_request"
+              rows="4"
+              placeholder="Birthday, window seat, allergies..."></textarea>
+
+    <button type="submit" class="btn">
+        Confirm Booking
+    </button>
+
+</form>
 
             </form>
 
