@@ -7,7 +7,7 @@ require __DIR__ . '/includes/auth.php';
 require __DIR__ . '/includes/db.php';
 
 if (is_logged_in()) {
-    header('Location: index.php');
+    header('Location: index.html');
     exit;
 }
 
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['last_active'] = time();
             unset($_SESSION['login_attempts'], $_SESSION['last_attempt']);
 
-            header('Location: index.php');
+            header('Location: index.html');
             exit;
         }
 

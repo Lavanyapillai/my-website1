@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Spice Garden Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+        <div class="brand">Spice Garden <span>Admin</span></div>
+        <div class="topbar-right">
+            <a href="../index.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a>
+            <span><i class="fa-solid fa-user"></i> <span id="admin-name"></span></span>
+            <form method="POST" action="logout.php">
+                <input type="hidden" name="csrf" id="logout-csrf" value="">
+                <button type="submit" class="btn-outline">Log out</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-head">
+            <h1>Reservations</h1>
+            <p>Manage table bookings made through the website.</p>
+        </div>
+
+        <!-- Message box (filled by JavaScript) -->
+        <div id="flash" class="flash" style="display: none;"></div>
+
+        <!-- ===== Summary cards ===== -->
+        <section class="cards">
+            <div class="card">
+                <i class="fa-solid fa-book"></i>
+                <div><div class="num" id="stat-total">0</div><div class="label">Total bookings</div></div>
+            </div>
+            <div class="card pending">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <div><div class="num" id="stat-pending">0</div><div class="label">Pending</div></div>
+            </div>
+            <div class="card confirmed">
+                <i class="fa-solid fa-circle-check"></i>
+                <div><div class="num" id="stat-confirmed">0</div><div class="label">Confirmed</div></div>
+            </div>
+            <div class="card cancelled">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <div><div class="num" id="stat-cancelled">0</div><div class="label">Cancelled</div></div>
+            </div>
+            <div class="card">
+                <i class="fa-solid fa-calendar-day"></i>
+                <div><div class="num" id="stat-today">0</div><div class="label">Bookings for today</div></div>
+            </div>
+        </section>
+
+        <!-- ===== Status tabs ===== -->
+        <nav class="tabs">
+            <a class="tab active" href="#" data-status="all">All (<span id="tab-total">0</span>)</a>
+            <a class="tab" href="#" data-status="pending">Pending (<span id="tab-pending">0</span>)</a>
+            <a class="tab" href="#" data-status="confirmed">Confirmed (<span id="tab-confirmed">0</span>)</a>
+            <a class="tab" href="#" data-status="cancelled">Cancelled (<span id="tab-cancelled">0</span>)</a>
+        </nav>
+
+        <!-- ===== Search and date filters ===== -->
+        <form class="filters" id="filters">
+            <div class="search">
+                <label for="q">Search name, phone or email</label>
+                <input type="text" id="q" name="q" placeholder="e.g. Rahul or 98765">
+            </div>
+            <div>
+                <label for="from">From date</label>
+                <input type="date" id="from" name="from">
+            </div>
+            <div>
+                <label for="to">To date</label>
+                <input type="date" id="to" name="to">
+            </div>
+
+            <button type="submit" class="btn"><i class="fa-solid fa-filter"></i> Apply</button>
+            <a class="link-clear" href="#" id="clear-filters">Clear filters</a>
+        </form>
+
+        <p class="result-count" id="result-count">Loading bookings...</p>
+
+        <!-- ===== Reservations table (filled by JavaScript) ===== -->
+        <div class="table-wrap" id="table-wrap"></div>
+
+    </main>
+
+    <script src="assets/admin.js"></script>
+</body>
+</html>
