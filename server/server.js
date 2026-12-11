@@ -33,11 +33,19 @@ app.get('/api/health', async (req, res) => {
 });
 // ---------- Menu APIs ----------
 app.use('/api/menu', require('./routes/menu'));
+app.use('/api/bookings', require('./routes/bookings'));
 // ---------- Unknown API address ----------
 app.use((req, res) => {
     res.status(404).json({ success: false, message: 'API not found' });
 });
-
+// ---------- Error handler (bad JSON, unexpected errors) ----------
+app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ success: false, message: 'Invalid JSON in request body' });
+    }
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Something went wrong on the server' });
+});
 // ---------- Start the server ----------
 app.listen(PORT, (error) => {
     if (error) {
